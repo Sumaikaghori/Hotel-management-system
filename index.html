@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurum Grand Hotel</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0B1C2C;
+      --navy-mid: #142337;
+      --gold: #C9A84C;
+      --gold-light: #E2C47A;
+      --cream: #F9F5EE;
+      --slate: #4A5568;
+      --light: #EDF2F7;
+      --white: #FFFFFF;
+      --font-display: 'Playfair Display', serif;
+      --font-body: 'Inter', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-body); background: var(--cream); color: var(--navy); overflow-x: hidden; }
+    .page { display: none; animation: fadeIn 0.4s ease; }
+    .page.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ── NAVBAR ── */
+    .navbar-aurum {
+      background: var(--navy);
+      padding: 0.9rem 0;
+      position: sticky; top: 0; z-index: 1000;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+    .navbar-brand-aurum {
+      font-family: var(--font-display);
+      font-size: 1.7rem; font-weight: 700;
+      color: var(--gold) !important;
+      letter-spacing: 0.04em; text-decoration: none;
+    }
+    .navbar-brand-aurum span { color: var(--white); }
+    .nav-link-aurum {
+      color: rgba(255,255,255,0.78) !important;
+      font-size: 0.85rem; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 0.4rem 1rem !important;
+      transition: color 0.2s;
+      cursor: pointer; background: none; border: none;
+    }
+    .nav-link-aurum:hover, .nav-link-aurum.active { color: var(--gold) !important; }
+    .nav-cta {
+      background: var(--gold); color: var(--navy) !important;
+      border-radius: 3px; padding: 0.45rem 1.2rem !important;
+      font-weight: 600;
+    }
+    .nav-cta:hover { background: var(--gold-light); color: var(--navy) !important; }
+
+    /* ── HOME HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #0B1C2C 0%, #1a3a55 50%, #0d2233 100%);
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A84C' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-eyebrow {
+      font-size: 0.78rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--gold); font-weight: 600; margin-bottom: 1.2rem;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 900; color: var(--white);
+      line-height: 1.1; margin-bottom: 1.5rem;
+    }
+    .hero-title em { color: var(--gold); font-style: italic; }
+    .hero-sub {
+      color: rgba(255,255,255,0.65); font-size: 1.05rem;
+      max-width: 520px; line-height: 1.7; margin-bottom: 3rem;
+    }
+    .gold-line {
+      width: 60px; height: 2px; background: var(--gold);
+      margin: 0 auto 2rem;
+    }
+
+    /* ── SEARCH BAR ── */
+    .search-bar {
+      background: var(--white);
+      border-radius: 6px;
+      padding: 1.5rem 2rem;
+      max-width: 860px; width: 100%;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+      margin: 0 1rem;
+    }
+    .search-bar .form-label {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--slate);
+    }
+    .search-bar .form-control, .search-bar .form-select {
+      border: 1.5px solid #e2e8f0; border-radius: 3px;
+      font-size: 0.9rem; padding: 0.6rem 0.85rem;
+    }
+    .search-bar .form-control:focus, .search-bar .form-select:focus {
+      border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,0.15);
+    }
+    .btn-search {
+      background: var(--gold); color: var(--navy);
+      font-weight: 700; border: none; border-radius: 3px;
+      padding: 0.7rem 2rem; font-size: 0.88rem;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      transition: all 0.2s; width: 100%;
+    }
+    .btn-search:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+    /* ── SECTION TITLES ── */
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-weight: 700; color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+    .section-eyebrow {
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem;
+    }
+    .section-sub { color: var(--slate); font-size: 0.98rem; max-width: 520px; }
+
+    /* ── ROOM CARD ── */
+    .room-card {
+      border: none; border-radius: 4px; overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+      background: var(--white); cursor: pointer;
+    }
+    .room-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.14); }
+    .room-card-img {
+      width: 100%; height: 220px; object-fit: cover;
+      display: block;
+    }
+    .room-card-img-placeholder {
+      width: 100%; height: 220px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+    }
+    .room-badge {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 0.25rem 0.7rem;
+      border-radius: 2px;
+    }
+    .badge-available { background: #d1fae5; color: #065f46; }
+    .badge-limited { background: #fef3c7; color: #92400e; }
+    .badge-full { background: #fee2e2; color: #991b1b; }
+    .room-price {
+      font-family: var(--font-display); font-size: 1.5rem;
+      font-weight: 700; color: var(--navy);
+    }
+    .room-price span { font-size: 0.75rem; color: var(--slate); font-family: var(--font-body); font-weight: 400; }
+    .btn-gold {
+      background: var(--gold); color: var(--navy);
+      border: none; border-radius: 3px; font-weight: 700;
+      font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 0.55rem 1.4rem; transition: all 0.2s;
+    }
+    .btn-gold:hover { background: var(--gold-light); }
+    .btn-navy {
+      background: var(--navy); color: var(--white);
+      border: none; border-radius: 3px; font-weight: 600;
+      font-size: 0.82rem; letter-spacing: 0.06em;
+      padding: 0.55rem 1.4rem; transition: all 0.2s;
+    }
+    .btn-navy:hover { background: var(--navy-mid); }
+    .btn-outline-gold {
+      background: transparent; color: var(--gold);
+      border: 1.5px solid var(--gold); border-radius: 3px;
+      font-weight: 600; font-size: 0.82rem;
+      padding: 0.55rem 1.4rem; transition: all 0.2s;
+    }
+    .btn-outline-gold:hover { background: var(--gold); color: var(--navy); }
+
+    /* ── AMENITIES STRIP ── */
+    .amenities-strip { background: var(--navy); color: var(--white); }
+    .amenity-item { text-align: center; padding: 2rem 1rem; }
+    .amenity-icon { font-size: 2rem; color: var(--gold); margin-bottom: 0.6rem; }
+    .amenity-label { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonial-card {
+      background: var(--white); border-radius: 4px;
+      padding: 2rem; border-left: 3px solid var(--gold);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+    }
+    .testimonial-stars { color: var(--gold); font-size: 1rem; margin-bottom: 0.7rem; }
+    .testimonial-text { font-size: 0.95rem; color: var(--slate); line-height: 1.7; font-style: italic; }
+    .testimonial-author { font-weight: 600; font-size: 0.88rem; margin-top: 1rem; color: var(--navy); }
+
+    /* ── FILTERS (ROOMS PAGE) ── */
+    .filter-panel {
+      background: var(--navy); color: var(--white);
+      padding: 1.5rem; border-radius: 4px; position: sticky; top: 80px;
+    }
+    .filter-panel .form-label { color: rgba(255,255,255,0.75); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; }
+    .filter-panel .form-control, .filter-panel .form-select, .filter-panel .form-range {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15);
+      color: var(--white); font-size: 0.88rem;
+    }
+    .filter-panel .form-check-label { color: rgba(255,255,255,0.8); font-size: 0.88rem; }
+    .filter-panel .form-control::placeholder { color: rgba(255,255,255,0.4); }
+    .filter-panel option { background: var(--navy); }
+
+    /* ── ROOM DETAIL PAGE ── */
+    .detail-hero {
+      background: var(--navy-mid);
+      min-height: 420px;
+      display: flex; align-items: flex-end;
+      position: relative; overflow: hidden;
+    }
+    .detail-hero-bg {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 8rem; opacity: 0.15;
+    }
+    .detail-hero-content { position: relative; z-index: 1; padding: 2.5rem; }
+    .detail-hero-content .room-price { font-size: 2.2rem; }
+    .detail-meta span {
+      background: rgba(255,255,255,0.12); color: var(--white);
+      border-radius: 2px; font-size: 0.78rem; padding: 0.3rem 0.7rem;
+      margin: 0.2rem; display: inline-block;
+    }
+    .amenity-chip {
+      background: var(--light); color: var(--navy);
+      border-radius: 2px; padding: 0.35rem 0.8rem;
+      font-size: 0.82rem; font-weight: 500; display: inline-flex;
+      align-items: center; gap: 0.4rem; margin: 0.25rem;
+    }
+    .amenity-chip i { color: var(--gold); }
+
+    /* ── BOOKING FORM ── */
+    .booking-form-wrap {
+      background: var(--white); border-radius: 4px;
+      padding: 2.5rem; box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    }
+    .form-step { display: none; }
+    .form-step.active { display: block; }
+    .step-indicator {
+      display: flex; align-items: center; margin-bottom: 2rem;
+    }
+    .step-dot {
+      width: 32px; height: 32px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.82rem;
+      transition: all 0.3s;
+    }
+    .step-dot.done { background: var(--gold); color: var(--navy); }
+    .step-dot.active { background: var(--navy); color: var(--white); }
+    .step-dot.pending { background: #e2e8f0; color: var(--slate); }
+    .step-line { flex: 1; height: 2px; background: #e2e8f0; margin: 0 0.5rem; }
+    .step-line.done { background: var(--gold); }
+
+    /* ── CONFIRMATION ── */
+    .confirmation-card {
+      background: var(--white); border-radius: 4px;
+      padding: 3rem; text-align: center;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+      max-width: 640px; margin: 0 auto;
+    }
+    .confirm-icon { font-size: 4rem; color: var(--gold); margin-bottom: 1rem; }
+    .booking-ref {
+      background: var(--cream); border: 1.5px dashed var(--gold);
+      padding: 1rem 2rem; border-radius: 4px;
+      font-family: monospace; font-size: 1.4rem; letter-spacing: 0.15em;
+      color: var(--navy); font-weight: 700; display: inline-block; margin: 1rem 0;
+    }
+    .booking-detail-row {
+      display: flex; justify-content: space-between;
+      padding: 0.5rem 0; border-bottom: 1px solid var(--light);
+      font-size: 0.9rem;
+    }
+    .booking-detail-row:last-child { border-bottom: none; }
+    .booking-detail-row .label { color: var(--slate); }
+    .booking-detail-row .value { font-weight: 600; }
+
+    /* ── AUTH ── */
+    .auth-wrap {
+      min-height: 80vh; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, var(--navy) 0%, #1a3a55 100%);
+    }
+    .auth-card {
+      background: var(--white); border-radius: 6px;
+      padding: 3rem 2.5rem; width: 100%; max-width: 440px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    .auth-title { font-family: var(--font-display); font-size: 1.9rem; font-weight: 700; color: var(--navy); }
+    .auth-tab {
+      cursor: pointer; padding: 0.6rem 1.5rem; font-weight: 600;
+      border: none; background: none; font-size: 0.9rem; color: var(--slate);
+      border-bottom: 2px solid transparent; transition: all 0.2s;
+    }
+    .auth-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+    /* ── FORM VALIDATION ── */
+    .field-error {
+      font-size: 0.78rem; color: #dc2626;
+      margin-top: 0.3rem; display: none;
+    }
+    .field-error.show { display: block; }
+    .form-control.is-invalid, .form-select.is-invalid {
+      border-color: #dc2626 !important;
+      box-shadow: 0 0 0 3px rgba(220,38,38,0.12) !important;
+    }
+    .form-control.is-valid, .form-select.is-valid {
+      border-color: #16a34a !important;
+    }
+    .auth-error-box {
+      background: #fee2e2; border: 1px solid #fca5a5;
+      border-radius: 4px; padding: 0.7rem 1rem;
+      font-size: 0.84rem; color: #991b1b;
+      margin-bottom: 1rem; display: none;
+    }
+    .auth-error-box.show { display: block; }
+    .contact-success {
+      background: #d1fae5; border: 1.5px solid #6ee7b7;
+      border-radius: 4px; padding: 1.2rem 1.5rem;
+      text-align: center; display: none;
+    }
+    .contact-success.show { display: block; }
+
+    /* ── CONTACT ── */
+    .contact-info-card {
+      background: var(--navy); color: var(--white);
+      border-radius: 4px; padding: 2.5rem;
+    }
+    .contact-info-item { display: flex; gap: 1rem; margin-bottom: 1.5rem; align-items: flex-start; }
+    .contact-icon { color: var(--gold); font-size: 1.3rem; flex-shrink: 0; margin-top: 2px; }
+    .contact-form-wrap {
+      background: var(--white); border-radius: 4px;
+      padding: 2.5rem; box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+
+    /* ── FOOTER ── */
+    .site-footer {
+      background: var(--navy); color: rgba(255,255,255,0.6);
+      padding: 4rem 0 2rem;
+    }
+    .footer-brand {
+      font-family: var(--font-display); font-size: 1.5rem;
+      font-weight: 700; color: var(--gold); margin-bottom: 0.8rem;
+    }
+    .footer-links a {
+      color: rgba(255,255,255,0.6); text-decoration: none;
+      font-size: 0.88rem; display: block; margin-bottom: 0.5rem;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-divider { border-color: rgba(255,255,255,0.1); margin: 2rem 0 1.5rem; }
+    .social-icon {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.7);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1rem; margin-right: 0.5rem; transition: all 0.2s;
+      text-decoration: none;
+    }
+    .social-icon:hover { background: var(--gold); color: var(--navy); }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      background: linear-gradient(to right, var(--navy), #1a3a55);
+      padding: 5rem 0 3.5rem; text-align: center;
+    }
+    .page-header h1 { font-family: var(--font-display); color: var(--white); font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700; }
+    .page-header .breadcrumb-item { font-size: 0.85rem; }
+    .page-header .breadcrumb-item a { color: var(--gold); text-decoration: none; }
+    .page-header .breadcrumb-item.active { color: rgba(255,255,255,0.6); }
+    .page-header .breadcrumb-item + .breadcrumb-item::before { color: rgba(255,255,255,0.3); }
+
+    /* ── MISC ── */
+    .section-py { padding: 5rem 0; }
+    .bg-cream { background: var(--cream); }
+    .bg-light-gray { background: #f1f5f9; }
+    .text-gold { color: var(--gold); }
+    .text-navy { color: var(--navy); }
+    .divider-gold { width: 48px; height: 2px; background: var(--gold); margin: 1rem 0; }
+    .toast-success {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 9999;
+      background: #065f46; color: var(--white); padding: 1rem 1.5rem;
+      border-radius: 4px; font-size: 0.9rem; font-weight: 500;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2); display: none;
+      animation: slideUp 0.3s ease;
+    }
+    @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    @media (max-width: 768px) {
+      .filter-panel { position: static; margin-bottom: 1.5rem; }
+      .search-bar { padding: 1rem; }
+      .detail-hero { min-height: 280px; }
+      .auth-card { margin: 1rem; padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════ NAVBAR ══════════════ -->
+<nav class="navbar navbar-aurum navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand-aurum" onclick="showPage('home')">
+      Aurum <span>Grand</span>
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" style="color:var(--gold)">
+      <i class="bi bi-list" style="font-size:1.5rem"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+        <li class="nav-item"><button class="nav-link-aurum" id="nav-home" onclick="showPage('home')">Home</button></li>
+        <li class="nav-item"><button class="nav-link-aurum" id="nav-rooms" onclick="showPage('rooms')">Rooms</button></li>
+        <li class="nav-item"><button class="nav-link-aurum" id="nav-contact" onclick="showPage('contact')">Contact</button></li>
+        <li class="nav-item"><button class="nav-link-aurum" id="nav-auth" onclick="showPage('auth')">Login</button></li>
+        <li class="nav-item"><button class="nav-link-aurum nav-cta" onclick="showPage('booking')">Book Now</button></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════ HOME PAGE ══════════════ -->
+<div id="page-home" class="page">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="position-relative z-1 w-100 px-3 text-center mb-4">
+      <div class="hero-eyebrow">Redefining Luxury Since 1998</div>
+      <h1 class="hero-title">Where Every Stay Becomes<br>a <em>Timeless</em> Story</h1>
+      <div class="gold-line"></div>
+      <p class="hero-sub mx-auto">Nestled in the heart of the city, Aurum Grand Hotel offers an unparalleled blend of sophistication, comfort, and exceptional service.</p>
+    </div>
+    <!-- Search Bar -->
+    <div class="search-bar z-1">
+      <div class="row g-3 align-items-end">
+        <div class="col-12 col-md-3">
+          <label class="form-label">Check-In</label>
+          <input type="date" id="hero-checkin" class="form-control" />
+        </div>
+        <div class="col-12 col-md-3">
+          <label class="form-label">Check-Out</label>
+          <input type="date" id="hero-checkout" class="form-control" />
+        </div>
+        <div class="col-6 col-md-2">
+          <label class="form-label">Guests</label>
+          <select class="form-select">
+            <option>1 Adult</option><option>2 Adults</option>
+            <option>2 Adults, 1 Child</option><option>2 Adults, 2 Children</option>
+          </select>
+        </div>
+        <div class="col-6 col-md-2">
+          <label class="form-label">Room Type</label>
+          <select class="form-select" id="hero-roomtype">
+            <option value="">Any</option>
+            <option>Deluxe</option><option>Suite</option>
+            <option>Presidential</option><option>Standard</option>
+          </select>
+        </div>
+        <div class="col-12 col-md-2">
+          <button class="btn-search" onclick="heroSearch()">
+            <i class="bi bi-search me-1"></i> Search
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Strip -->
+  <section class="amenities-strip">
+    <div class="container">
+      <div class="row">
+        <div class="col-6 col-md-3"><div class="amenity-item">
+          <div class="amenity-icon"><i class="bi bi-building"></i></div>
+          <div style="font-size:1.8rem;font-family:var(--font-display);font-weight:700;color:var(--gold)">120+</div>
+          <div class="amenity-label">Luxury Rooms</div>
+        </div></div>
+        <div class="col-6 col-md-3"><div class="amenity-item">
+          <div class="amenity-icon"><i class="bi bi-star-fill"></i></div>
+          <div style="font-size:1.8rem;font-family:var(--font-display);font-weight:700;color:var(--gold)">4.9★</div>
+          <div class="amenity-label">Guest Rating</div>
+        </div></div>
+        <div class="col-6 col-md-3"><div class="amenity-item">
+          <div class="amenity-icon"><i class="bi bi-people-fill"></i></div>
+          <div style="font-size:1.8rem;font-family:var(--font-display);font-weight:700;color:var(--gold)">50K+</div>
+          <div class="amenity-label">Happy Guests</div>
+        </div></div>
+        <div class="col-6 col-md-3"><div class="amenity-item">
+          <div class="amenity-icon"><i class="bi bi-award-fill"></i></div>
+          <div style="font-size:1.8rem;font-family:var(--font-display);font-weight:700;color:var(--gold)">25+</div>
+          <div class="amenity-label">Awards Won</div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Rooms -->
+  <section class="section-py bg-cream">
+    <div class="container">
+      <div class="text-center mb-5">
+        <div class="section-eyebrow">Our Accommodations</div>
+        <h2 class="section-title">Featured Rooms & Suites</h2>
+        <div class="divider-gold mx-auto"></div>
+        <p class="section-sub mx-auto mt-2">Each room is a curated experience — designed for rest, inspired by elegance.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="room-card" onclick="showRoomDetail('deluxe')">
+            <div class="room-card-img-placeholder" style="background:linear-gradient(135deg,#1a3a55,#0B1C2C)">🛏️</div>
+            <div class="p-4">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="room-badge badge-available">Available</span>
+                <div class="room-price">$280<span>/night</span></div>
+              </div>
+              <h5 style="font-family:var(--font-display);font-weight:700;font-size:1.2rem;margin-bottom:0.5rem">Deluxe King Room</h5>
+              <p class="text-muted" style="font-size:0.85rem;margin-bottom:1rem">City views, king bed, marble bath, 45 sqm of refined comfort.</p>
+              <div class="d-flex gap-2 flex-wrap mb-3" style="font-size:0.78rem;color:var(--slate)">
+                <span><i class="bi bi-wifi text-gold me-1"></i>WiFi</span>
+                <span><i class="bi bi-cup-hot text-gold me-1"></i>Breakfast</span>
+                <span><i class="bi bi-tv text-gold me-1"></i>Smart TV</span>
+                <span><i class="bi bi-snow text-gold me-1"></i>AC</span>
+              </div>
+              <div class="d-flex gap-2">
+                <button class="btn-gold flex-fill" onclick="event.stopPropagation();showPage('booking')">Book Now</button>
+                <button class="btn-outline-gold" onclick="event.stopPropagation();showRoomDetail('deluxe')">Details</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="room-card" onclick="showRoomDetail('suite')">
+            <div class="room-card-img-placeholder" style="background:linear-gradient(135deg,#2d1a4a,#1a0d2e)">🌙</div>
+            <div class="p-4">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="room-badge badge-limited">2 Left</span>
+                <div class="room-price">$520<span>/night</span></div>
+              </div>
+              <h5 style="font-family:var(--font-display);font-weight:700;font-size:1.2rem;margin-bottom:0.5rem">Executive Suite</h5>
+              <p class="text-muted" style="font-size:0.85rem;margin-bottom:1rem">Panoramic skyline views, separate living area, premium minbar.</p>
+              <div class="d-flex gap-2 flex-wrap mb-3" style="font-size:0.78rem;color:var(--slate)">
+                <span><i class="bi bi-wifi text-gold me-1"></i>WiFi</span>
+                <span><i class="bi bi-cup-hot text-gold me-1"></i>Breakfast</span>
+                <span><i class="bi bi-tv text-gold me-1"></i>Smart TV</span>
+                <span><i class="bi bi-water text-gold me-1"></i>Jacuzzi</span>
+              </div>
+              <div class="d-flex gap-2">
+                <button class="btn-gold flex-fill" onclick="event.stopPropagation();showPage('booking')">Book Now</button>
+                <button class="btn-outline-gold" onclick="event.stopPropagation();showRoomDetail('suite')">Details</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="room-card" onclick="showRoomDetail('presidential')">
+            <div class="room-card-img-placeholder" style="background:linear-gradient(135deg,#3d2800,#1a1000)">👑</div>
+            <div class="p-4">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="room-badge badge-available">Available</span>
+                <div class="room-price">$1,200<span>/night</span></div>
+              </div>
+              <h5 style="font-family:var(--font-display);font-weight:700;font-size:1.2rem;margin-bottom:0.5rem">Presidential Suite</h5>
+              <p class="text-muted" style="font-size:0.85rem;margin-bottom:1rem">3-bedroom, butler service, private terrace, grand piano, 320 sqm.</p>
+              <div class="d-flex gap-2 flex-wrap mb-3" style="font-size:0.78rem;color:var(--slate)">
+                <span><i class="bi bi-wifi text-gold me-1"></i>WiFi</span>
+                <span><i class="bi bi-cup-hot text-gold me-1"></i>All Meals</span>
+                <span><i class="bi bi-person-badge text-gold me-1"></i>Butler</span>
+                <span><i class="bi bi-car-front text-gold me-1"></i>Transfer</span>
+              </div>
+              <div class="d-flex gap-2">
+                <button class="btn-gold flex-fill" onclick="event.stopPropagation();showPage('booking')">Book Now</button>
+                <button class="btn-outline-gold" onclick="event.stopPropagation();showRoomDetail('presidential')">Details</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-5">
+        <button class="btn-navy" style="padding:0.75rem 2.5rem;font-size:0.9rem" onclick="showPage('rooms')">
+          View All Rooms <i class="bi bi-arrow-right ms-1"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Amenities -->
+  <section class="section-py" style="background:#f1f5f9">
+    <div class="container">
+      <div class="text-center mb-5">
+        <div class="section-eyebrow">The Aurum Experience</div>
+        <h2 class="section-title">World-Class Amenities</h2>
+        <div class="divider-gold mx-auto"></div>
+      </div>
+      <div class="row g-4 text-center">
+        <div class="col-6 col-md-4 col-lg-2">
+          <div style="padding:1.5rem">
+            <i class="bi bi-droplet" style="font-size:2.2rem;color:var(--gold)"></i>
+            <div style="font-weight:600;font-size:0.88rem;margin-top:0.7rem;color:var(--navy)">Rooftop Pool</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <div style="padding:1.5rem">
+            <i class="bi bi-heart-pulse" style="font-size:2.2rem;color:var(--gold)"></i>
+            <div style="font-weight:600;font-size:0.88rem;margin-top:0.7rem;color:var(--navy)">Spa & Wellness</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <div style="padding:1.5rem">
+            <i class="bi bi-egg-fried" style="font-size:2.2rem;color:var(--gold)"></i>
+            <div style="font-weight:600;font-size:0.88rem;margin-top:0.7rem;color:var(--navy)">Fine Dining</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <div style="padding:1.5rem">
+            <i class="bi bi-briefcase" style="font-size:2.2rem;color:var(--gold)"></i>
+            <div style="font-weight:600;font-size:0.88rem;margin-top:0.7rem;color:var(--navy)">Business Center</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <div style="padding:1.5rem">
+            <i class="bi bi-car-front" style="font-size:2.2rem;color:var(--gold)"></i>
+            <div style="font-weight:600;font-size:0.88rem;margin-top:0.7rem;color:var(--navy)">Valet Parking</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <div style="padding:1.5rem">
+            <i class="bi bi-wifi" style="font-size:2.2rem;color:var(--gold)"></i>
+            <div style="font-weight:600;font-size:0.88rem;margin-top:0.7rem;color:var(--navy)">High-Speed WiFi</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section-py bg-cream">
+    <div class="container">
+      <div class="text-center mb-5">
+        <div class="section-eyebrow">Guest Reviews</div>
+        <h2 class="section-title">What Our Guests Say</h2>
+        <div class="divider-gold mx-auto"></div>
+      </div>
+      <div class="row g-4">
+        <div class="col-12 col-md-4">
+          <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"The Presidential Suite was beyond anything I've ever experienced. The butler service was impeccable — every detail anticipated before we even asked."</p>
+            <div class="testimonial-author">— Sarah M., New York</div>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"Aurum Grand redefined my idea of luxury. The rooftop pool at sunset, the spa, the food — every moment was a memory. We'll be back every anniversary."</p>
+            <div class="testimonial-author">— James & Clara T., London</div>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"Our corporate retreat at Aurum was seamless. The business center, conference rooms, and the team's attention to detail made everything effortless."</p>
+            <div class="testimonial-author">— David K., Singapore</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section style="background:var(--navy);padding:5rem 0;text-align:center">
+    <div class="container">
+      <div class="section-eyebrow" style="color:var(--gold)">Limited Availability</div>
+      <h2 style="font-family:var(--font-display);color:var(--white);font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;margin-bottom:1rem">
+        Book Your Stay Today & Save 20%
+      </h2>
+      <p style="color:rgba(255,255,255,0.65);margin-bottom:2rem;font-size:1rem">Use code <strong style="color:var(--gold)">AURUM20</strong> when booking. Valid for stays through December 2025.</p>
+      <button class="btn-gold" style="padding:0.85rem 3rem;font-size:1rem" onclick="showPage('booking')">
+        Reserve Your Room <i class="bi bi-arrow-right ms-1"></i>
+      </button>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════ ROOMS PAGE ══════════════ -->
+<div id="page-rooms" class="page">
+  <div class="page-header">
+    <div class="container">
+      <h1>Rooms & Suites</h1>
+      <nav aria-label="breadcrumb" class="mt-2">
+        <ol class="breadcrumb justify-content-center mb-0">
+          <li class="breadcrumb-item"><a onclick="showPage('home')">Home</a></li>
+          <li class="breadcrumb-item active">Rooms</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <section class="section-py bg-cream">
+    <div class="container">
+      <div class="row g-4">
+        <!-- Filter Panel -->
+        <div class="col-12 col-lg-3">
+          <div class="filter-panel">
+            <h6 style="color:var(--gold);font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1.5rem">Filter Rooms</h6>
+            <div class="mb-3">
+              <label class="form-label">Room Type</label>
+              <select class="form-select" id="filter-type" onchange="filterRooms()">
+                <option value="">All Types</option>
+                <option>Standard</option><option>Deluxe</option>
+                <option>Suite</option><option>Presidential</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Max Price/Night</label>
+              <input type="range" class="form-range" id="filter-price" min="100" max="1500" value="1500" oninput="updatePriceLabel();filterRooms()">
+              <div style="color:rgba(255,255,255,0.7);font-size:0.85rem">Up to: $<span id="price-label">1500</span></div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Guests</label>
+              <select class="form-select" id="filter-guests" onchange="filterRooms()">
+                <option value="">Any</option>
+                <option value="1">1 Person</option>
+                <option value="2">2 People</option>
+                <option value="3">3+ People</option>
+              </select>
+            </div>
+            <div class="mb-4">
+              <label class="form-label mb-2">Amenities</label>
+              <div class="form-check mb-1">
+                <input class="form-check-input" type="checkbox" id="f-wifi" onchange="filterRooms()">
+                <label class="form-check-label" for="f-wifi">WiFi</label>
+              </div>
+              <div class="form-check mb-1">
+                <input class="form-check-input" type="checkbox" id="f-breakfast" onchange="filterRooms()">
+                <label class="form-check-label" for="f-breakfast">Breakfast</label>
+              </div>
+              <div class="form-check mb-1">
+                <input class="form-check-input" type="checkbox" id="f-jacuzzi" onchange="filterRooms()">
+                <label class="form-check-label" for="f-jacuzzi">Jacuzzi</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="f-butler" onchange="filterRooms()">
+                <label class="form-check-label" for="f-butler">Butler Service</label>
+              </div>
+            </div>
+            <button class="btn-gold w-100" onclick="resetFilters()">
+              <i class="bi bi-arrow-counterclockwise me-1"></i> Reset Filters
+            </button>
+          </div>
+        </div>
+
+        <!-- Room Listings -->
+        <div class="col-12 col-lg-9">
+          <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+            <div style="font-size:0.9rem;color:var(--slate)">Showing <strong id="room-count">6</strong> rooms</div>
+            <select class="form-select" style="width:auto;font-size:0.85rem" onchange="sortRooms(this.value)">
+              <option value="default">Sort: Featured</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="rating">Best Rated</option>
+            </select>
+          </div>
+
+          <div class="row g-4" id="rooms-grid">
+            <!-- Cards injected by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════ ROOM DETAIL PAGE ══════════════ -->
+<div id="page-detail" class="page">
+  <div id="detail-content"><!-- injected by JS --></div>
+</div>
+
+<!-- ══════════════ BOOKING PAGE ══════════════ -->
+<div id="page-booking" class="page">
+  <div class="page-header">
+    <div class="container">
+      <h1>Book Your Stay</h1>
+      <nav aria-label="breadcrumb" class="mt-2">
+        <ol class="breadcrumb justify-content-center mb-0">
+          <li class="breadcrumb-item"><a onclick="showPage('home')">Home</a></li>
+          <li class="breadcrumb-item active">Booking</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <section class="section-py bg-cream">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
+          <div class="booking-form-wrap">
+
+            <!-- Step Indicator -->
+            <div class="step-indicator">
+              <div class="step-dot active" id="sd1">1</div>
+              <div class="step-line" id="sl1"></div>
+              <div class="step-dot pending" id="sd2">2</div>
+              <div class="step-line" id="sl2"></div>
+              <div class="step-dot pending" id="sd3">3</div>
+            </div>
+            <div class="d-flex justify-content-between mb-4" style="font-size:0.75rem;color:var(--slate);text-transform:uppercase;letter-spacing:0.08em">
+              <span>Stay Details</span><span>Guest Info</span><span>Review & Pay</span>
+            </div>
+
+            <!-- Step 1 -->
+            <div class="form-step active" id="step1">
+              <h5 style="font-family:var(--font-display);font-size:1.3rem;margin-bottom:1.5rem;color:var(--navy)">Select Your Room & Dates</h5>
+              <div class="row g-3">
+                <div class="col-12 col-md-6">
+                  <label class="form-label fw-semibold">Room Type *</label>
+                  <select class="form-select" id="b-room">
+                    <option value="">— Select Room —</option>
+                    <option value="Standard|149">Standard Room — $149/night</option>
+                    <option value="Deluxe|280">Deluxe King — $280/night</option>
+                    <option value="Suite|520">Executive Suite — $520/night</option>
+                    <option value="Presidential|1200">Presidential Suite — $1,200/night</option>
+                  </select>
+                  <div class="field-error" id="err-room">Please select a room type.</div>
+                </div>
+                <div class="col-12 col-md-6">
+                  <label class="form-label fw-semibold">Number of Guests *</label>
+                  <select class="form-select" id="b-guests">
+                    <option>1 Adult</option><option selected>2 Adults</option>
+                    <option>2 Adults, 1 Child</option><option>2 Adults, 2 Children</option>
+                  </select>
+                </div>
+                <div class="col-12 col-md-6">
+                  <label class="form-label fw-semibold">Check-In Date *</label>
+                  <input type="date" class="form-control" id="b-checkin" />
+                  <div class="field-error" id="err-checkin">Please select a check-in date.</div>
+                </div>
+                <div class="col-12 col-md-6">
+                  <label class="form-label fw-semibold">Check-Out Date *</label>
+                  <input type="date" class="form-control" id="b-checkout" />
+                  <div class="field-error" id="err-checkout">Check-out must be after check-in date.</div>
+                </div>
+                <div class="col-12">
+                  <label class="form-label fw-semibold">Special Requests</label>
+                  <textarea class="form-control" rows="3" placeholder="Early check-in, specific floor, dietary requirements..."></textarea>
+                </div>
+                <div class="col-12" id="price-preview" style="display:none">
+                  <div style="background:var(--cream);border:1.5px solid var(--gold);border-radius:4px;padding:1rem 1.5rem">
+                    <div class="d-flex justify-content-between"><span style="color:var(--slate);font-size:0.9rem">Room rate:</span><span id="pp-rate" style="font-weight:600"></span></div>
+                    <div class="d-flex justify-content-between mt-1"><span style="color:var(--slate);font-size:0.9rem">Nights:</span><span id="pp-nights" style="font-weight:600"></span></div>
+                    <hr style="border-color:var(--gold);margin:0.5rem 0">
+                    <div class="d-flex justify-content-between"><span style="font-weight:700">Estimated Total:</span><span id="pp-total" style="font-weight:700;color:var(--gold);font-size:1.1rem"></span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end mt-4">
+                <button class="btn-gold" style="padding:0.7rem 2.5rem" onclick="goStep(2)">Next Step <i class="bi bi-arrow-right ms-1"></i></button>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="form-step" id="step2">
+              <h5 style="font-family:var(--font-display);font-size:1.3rem;margin-bottom:1.5rem;color:var(--navy)">Guest Information</h5>
+              <div class="row g-3">
+                <div class="col-12 col-md-6">
+                  <label class="form-label fw-semibold">First Name *</label>
+                  <input type="text" class="form-control" id="b-fname" placeholder="John" />
+                  <div class="field-error" id="err-fname">First name is required.</div>
+                </div>
+                <div class="col-12 col-md-6">
+                  <label class="form-label fw-semibold">Last Name *</label>
+                  <input type="text" class="form-control" id="b-lname" placeholder="Doe" />
+                  <div class="field-error" id="err-lname">Last name is required.</div>
+                </div>
+                <div class="col-12 col-md-6">
+                  <label class="form-label fw-semibold">Email Address *</label>
+                  <input type="email" class="form-control" id="b-email" placeholder="john@example.com" />
+                  <div class="field-error" id="err-email">Please enter a valid email address.</div>
+                </div>
+                <div class="col-12 col-md-6">
+                  <label class="form-label fw-semibold">Phone Number *</label>
+                  <input type="tel" class="form-control" id="b-phone" placeholder="+1 (555) 000-0000" />
+                  <div class="field-error" id="err-phone">Phone number is required.</div>
+                </div>
+                <div class="col-12 col-md-6">
+                  <label class="form-label fw-semibold">Country</label>
+                  <select class="form-select" id="b-country">
+                    <option>United States</option><option>United Kingdom</option>
+                    <option>Canada</option><option>Australia</option>
+                    <option>Germany</option><option>France</option>
+                    <option>Japan</option><option>Other</option>
+                  </select>
+                </div>
+                <div class="col-12 col-md-6">
+                  <label class="form-label fw-semibold">Promo Code</label>
+                  <input type="text" class="form-control" placeholder="e.g. AURUM20" />
+                </div>
+                <div class="col-12">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="b-terms" />
+                    <label class="form-check-label" style="font-size:0.88rem" for="b-terms">
+                      I agree to the <a href="#" style="color:var(--gold)">Terms & Conditions</a> and <a href="#" style="color:var(--gold)">Cancellation Policy</a>
+                    </label>
+                  </div>
+                  <div class="field-error" id="err-terms">You must accept the terms and conditions.</div>
+                </div>
+              </div>
+              <div class="d-flex justify-content-between mt-4">
+                <button class="btn-outline-gold" style="padding:0.7rem 2rem" onclick="goStep(1)"><i class="bi bi-arrow-left me-1"></i> Back</button>
+                <button class="btn-gold" style="padding:0.7rem 2.5rem" onclick="goStep(3)">Next Step <i class="bi bi-arrow-right ms-1"></i></button>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="form-step" id="step3">
+              <h5 style="font-family:var(--font-display);font-size:1.3rem;margin-bottom:1.5rem;color:var(--navy)">Review & Payment</h5>
+              <div id="booking-summary" style="background:var(--cream);border-radius:4px;padding:1.5rem;margin-bottom:1.5rem">
+                <!-- filled by JS -->
+              </div>
+              <h6 class="fw-bold mb-3" style="color:var(--navy)">Payment Details</h6>
+              <div class="row g-3">
+                <div class="col-12">
+                  <label class="form-label fw-semibold">Name on Card *</label>
+                  <input type="text" class="form-control" placeholder="As printed on card" />
+                </div>
+                <div class="col-12">
+                  <label class="form-label fw-semibold">Card Number *</label>
+                  <input type="text" class="form-control" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCard(this)" />
+                </div>
+                <div class="col-6">
+                  <label class="form-label fw-semibold">Expiry *</label>
+                  <input type="text" class="form-control" placeholder="MM / YY" maxlength="7" oninput="formatExpiry(this)" />
+                </div>
+                <div class="col-6">
+                  <label class="form-label fw-semibold">CVV *</label>
+                  <input type="text" class="form-control" placeholder="•••" maxlength="4" />
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-2 mt-3" style="font-size:0.8rem;color:var(--slate)">
+                <i class="bi bi-shield-lock-fill text-gold"></i>
+                Your payment is secured with 256-bit SSL encryption.
+              </div>
+              <div class="d-flex justify-content-between mt-4">
+                <button class="btn-outline-gold" style="padding:0.7rem 2rem" onclick="goStep(2)"><i class="bi bi-arrow-left me-1"></i> Back</button>
+                <button class="btn-gold" style="padding:0.7rem 2.5rem" onclick="confirmBooking()">
+                  <i class="bi bi-lock-fill me-1"></i> Confirm & Pay
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════ CONFIRMATION PAGE ══════════════ -->
+<div id="page-confirm" class="page">
+  <section class="section-py bg-cream">
+    <div class="container">
+      <div class="confirmation-card">
+        <div class="confirm-icon"><i class="bi bi-check-circle-fill"></i></div>
+        <h2 style="font-family:var(--font-display);font-size:2rem;font-weight:700;color:var(--navy);margin-bottom:0.5rem">Booking Confirmed!</h2>
+        <p style="color:var(--slate);margin-bottom:1rem">Your reservation has been received. A confirmation email has been sent to your inbox.</p>
+        <div class="booking-ref" id="conf-ref">AUR-000000</div>
+        <div style="text-align:left;margin:1.5rem 0" id="conf-details"></div>
+        <div class="d-flex gap-3 justify-content-center flex-wrap mt-3">
+          <button class="btn-gold" style="padding:0.7rem 2rem" onclick="window.print()">
+            <i class="bi bi-printer me-1"></i> Print Receipt
+          </button>
+          <button class="btn-navy" style="padding:0.7rem 2rem" onclick="showPage('home')">
+            <i class="bi bi-house me-1"></i> Back to Home
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════ AUTH PAGE ══════════════ -->
+<div id="page-auth" class="page">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="text-center mb-3">
+        <div style="font-family:var(--font-display);font-size:1.5rem;font-weight:700;color:var(--gold)">Aurum Grand</div>
+      </div>
+      <div class="d-flex border-bottom mb-4">
+        <button class="auth-tab active" id="tab-login" onclick="switchAuth('login')">Sign In</button>
+        <button class="auth-tab" id="tab-register" onclick="switchAuth('register')">Register</button>
+      </div>
+
+      <!-- Login -->
+      <div id="auth-login">
+        <div class="auth-error-box" id="login-error"></div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Email Address</label>
+          <input type="email" class="form-control" id="login-email" placeholder="you@email.com" />
+          <div class="field-error" id="err-login-email">Please enter a valid email address.</div>
+        </div>
+        <div class="mb-4">
+          <label class="form-label fw-semibold">Password</label>
+          <input type="password" class="form-control" id="login-password" placeholder="••••••••" />
+          <div class="field-error" id="err-login-password">Password is required.</div>
+        </div>
+        <div class="d-flex justify-content-between align-items-center mb-4" style="font-size:0.85rem">
+          <div class="form-check mb-0">
+            <input class="form-check-input" type="checkbox" id="remember" />
+            <label class="form-check-label" for="remember" style="color:var(--slate)">Remember me</label>
+          </div>
+          <a href="#" style="color:var(--gold);text-decoration:none">Forgot password?</a>
+        </div>
+        <button class="btn-gold w-100" style="padding:0.8rem" onclick="handleLogin()">Sign In</button>
+        <div class="text-center mt-3" style="font-size:0.85rem;color:var(--slate)">
+          Don't have an account? <a onclick="switchAuth('register')" style="color:var(--gold);cursor:pointer">Register here</a>
+        </div>
+      </div>
+
+      <!-- Register -->
+      <div id="auth-register" style="display:none">
+        <div class="auth-error-box" id="register-error"></div>
+        <div class="row g-3">
+          <div class="col-6">
+            <label class="form-label fw-semibold">First Name</label>
+            <input type="text" class="form-control" id="reg-fname" placeholder="John" />
+            <div class="field-error" id="err-reg-fname">First name is required.</div>
+          </div>
+          <div class="col-6">
+            <label class="form-label fw-semibold">Last Name</label>
+            <input type="text" class="form-control" id="reg-lname" placeholder="Doe" />
+            <div class="field-error" id="err-reg-lname">Last name is required.</div>
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-semibold">Email</label>
+            <input type="email" class="form-control" id="reg-email" placeholder="you@email.com" />
+            <div class="field-error" id="err-reg-email">Please enter a valid email address.</div>
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-semibold">Password</label>
+            <input type="password" class="form-control" id="reg-password" placeholder="Min. 8 characters" />
+            <div class="field-error" id="err-reg-password">Password must be at least 8 characters.</div>
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-semibold">Confirm Password</label>
+            <input type="password" class="form-control" id="reg-confirm" placeholder="Repeat password" />
+            <div class="field-error" id="err-reg-confirm">Passwords do not match.</div>
+          </div>
+          <div class="col-12">
+            <div class="form-check" style="font-size:0.82rem">
+              <input class="form-check-input" type="checkbox" id="reg-terms" />
+              <label class="form-check-label" for="reg-terms" style="color:var(--slate)">
+                I agree to the <a href="#" style="color:var(--gold)">Terms of Service</a>
+              </label>
+            </div>
+            <div class="field-error" id="err-reg-terms">You must agree to the Terms of Service.</div>
+          </div>
+          <div class="col-12">
+            <button class="btn-gold w-100" style="padding:0.8rem" onclick="handleRegister()">Create Account</button>
+          </div>
+        </div>
+        <div class="text-center mt-3" style="font-size:0.85rem;color:var(--slate)">
+          Already have an account? <a onclick="switchAuth('login')" style="color:var(--gold);cursor:pointer">Sign in</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ CONTACT PAGE ══════════════ -->
+<div id="page-contact" class="page">
+  <div class="page-header">
+    <div class="container">
+      <h1>Contact Us</h1>
+      <nav aria-label="breadcrumb" class="mt-2">
+        <ol class="breadcrumb justify-content-center mb-0">
+          <li class="breadcrumb-item"><a onclick="showPage('home')">Home</a></li>
+          <li class="breadcrumb-item active">Contact</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <section class="section-py bg-cream">
+    <div class="container">
+      <div class="row g-5">
+        <!-- Info -->
+        <div class="col-12 col-lg-4">
+          <div class="contact-info-card">
+            <h4 style="font-family:var(--font-display);color:var(--gold);margin-bottom:1.5rem">Get in Touch</h4>
+            <div class="contact-info-item">
+              <i class="bi bi-geo-alt-fill contact-icon"></i>
+              <div>
+                <div style="font-weight:600;margin-bottom:0.2rem">Address</div>
+                <div style="color:rgba(255,255,255,0.65);font-size:0.9rem">1 Aurum Plaza, Grand Avenue<br>New York, NY 10001, USA</div>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <i class="bi bi-telephone-fill contact-icon"></i>
+              <div>
+                <div style="font-weight:600;margin-bottom:0.2rem">Phone</div>
+                <div style="color:rgba(255,255,255,0.65);font-size:0.9rem">+1 (800) AURUM-GH<br>+1 (212) 555-0100</div>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <i class="bi bi-envelope-fill contact-icon"></i>
+              <div>
+                <div style="font-weight:600;margin-bottom:0.2rem">Email</div>
+                <div style="color:rgba(255,255,255,0.65);font-size:0.9rem">info@aurumgrand.com<br>reservations@aurumgrand.com</div>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <i class="bi bi-clock-fill contact-icon"></i>
+              <div>
+                <div style="font-weight:600;margin-bottom:0.2rem">Reception</div>
+                <div style="color:rgba(255,255,255,0.65);font-size:0.9rem">Open 24 hours, 7 days a week</div>
+              </div>
+            </div>
+            <div class="mt-3 pt-2" style="border-top:1px solid rgba(255,255,255,0.1)">
+              <div style="font-size:0.78rem;color:rgba(255,255,255,0.5);margin-bottom:0.8rem;text-transform:uppercase;letter-spacing:0.1em">Follow Us</div>
+              <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+              <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+              <a href="#" class="social-icon"><i class="bi bi-twitter-x"></i></a>
+              <a href="#" class="social-icon"><i class="bi bi-linkedin"></i></a>
+            </div>
+          </div>
+        </div>
+        <!-- Form -->
+        <div class="col-12 col-lg-8">
+          <div class="contact-form-wrap">
+            <h4 style="font-family:var(--font-display);font-size:1.6rem;color:var(--navy);margin-bottom:0.4rem">Send Us a Message</h4>
+            <div class="divider-gold mb-4"></div>
+
+            <!-- Success message (hidden by default) -->
+            <div class="contact-success" id="contact-success">
+              <i class="bi bi-check-circle-fill" style="font-size:2rem;color:#16a34a;display:block;margin-bottom:0.5rem"></i>
+              <div style="font-weight:700;color:#065f46;font-size:1rem;margin-bottom:0.3rem">Message Sent Successfully!</div>
+              <div style="color:#065f46;font-size:0.88rem">Thank you for reaching out. Our team will respond within 24 hours.</div>
+              <button class="btn-gold mt-3" style="padding:0.5rem 1.5rem;font-size:0.82rem" onclick="resetContactForm()">Send Another Message</button>
+            </div>
+
+            <div id="contact-form-body">
+            <div class="row g-3">
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-semibold">Full Name *</label>
+                <input type="text" class="form-control" id="c-name" placeholder="John Doe" />
+                <div class="field-error" id="err-c-name">Full name is required.</div>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-semibold">Email *</label>
+                <input type="email" class="form-control" id="c-email" placeholder="you@email.com" />
+                <div class="field-error" id="err-c-email">Please enter a valid email address.</div>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-semibold">Phone</label>
+                <input type="tel" class="form-control" id="c-phone" placeholder="+1 (555) 000-0000" />
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-semibold">Subject *</label>
+                <select class="form-select" id="c-subject">
+                  <option>Reservation Inquiry</option>
+                  <option>General Information</option>
+                  <option>Special Occasion</option>
+                  <option>Group Booking</option>
+                  <option>Complaint / Feedback</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold">Your Message *</label>
+                <textarea class="form-control" rows="5" id="c-message" placeholder="Tell us how we can help you..."></textarea>
+                <div class="field-error" id="err-c-message">Please enter your message (at least 10 characters).</div>
+              </div>
+              <div class="col-12">
+                <div class="form-check" style="font-size:0.85rem">
+                  <input class="form-check-input" type="checkbox" id="c-news" />
+                  <label class="form-check-label" for="c-news" style="color:var(--slate)">Subscribe to exclusive offers and news</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <button class="btn-gold" style="padding:0.8rem 2.5rem" onclick="submitContactForm()">
+                  <i class="bi bi-send me-1"></i> Send Message
+                </button>
+              </div>
+            </div>
+            </div>
+          </div>
+
+          <!-- Map placeholder -->
+          <div style="background:var(--navy);border-radius:4px;height:220px;display:flex;align-items:center;justify-content:center;margin-top:1.5rem">
+            <div style="text-align:center;color:rgba(255,255,255,0.5)">
+              <i class="bi bi-map" style="font-size:2.5rem;color:var(--gold)"></i>
+              <div style="margin-top:0.5rem;font-size:0.9rem">1 Aurum Plaza, Grand Avenue, New York, NY 10001</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-12 col-md-4">
+        <div class="footer-brand">Aurum Grand</div>
+        <p style="font-size:0.88rem;line-height:1.7;max-width:280px">Luxury redefined. Experience unparalleled comfort and elegance at the heart of the city.</p>
+        <div class="mt-3">
+          <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-md-2">
+        <div style="color:rgba(255,255,255,0.4);font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1rem">Explore</div>
+        <div class="footer-links">
+          <a onclick="showPage('home')">Home</a>
+          <a onclick="showPage('rooms')">Rooms & Suites</a>
+          <a onclick="showPage('booking')">Reservations</a>
+          <a onclick="showPage('contact')">Contact</a>
+        </div>
+      </div>
+      <div class="col-6 col-md-2">
+        <div style="color:rgba(255,255,255,0.4);font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1rem">Services</div>
+        <div class="footer-links">
+          <a href="#">Fine Dining</a>
+          <a href="#">Spa & Wellness</a>
+          <a href="#">Events</a>
+          <a href="#">Concierge</a>
+        </div>
+      </div>
+      <div class="col-12 col-md-4">
+        <div style="color:rgba(255,255,255,0.4);font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1rem">Newsletter</div>
+        <p style="font-size:0.85rem;line-height:1.6;margin-bottom:1rem">Get exclusive offers and updates directly in your inbox.</p>
+        <div class="d-flex gap-2">
+          <input type="email" class="form-control" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);color:var(--white);font-size:0.85rem" placeholder="your@email.com" />
+          <button class="btn-gold" style="white-space:nowrap;font-size:0.8rem;padding:0.5rem 1rem" onclick="showToast('Subscribed successfully!')">Subscribe</button>
+        </div>
+      </div>
+    </div>
+    <hr class="footer-divider" />
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2" style="font-size:0.8rem">
+      <span>© 2025 Aurum Grand Hotel. All rights reserved.</span>
+      <div class="d-flex gap-3">
+        <a href="#" style="color:rgba(255,255,255,0.5);text-decoration:none">Privacy Policy</a>
+        <a href="#" style="color:rgba(255,255,255,0.5);text-decoration:none">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast -->
+<div class="toast-success" id="toast"><i class="bi bi-check-circle-fill me-2"></i><span id="toast-msg"></span></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// ══ DATA ══
+const roomsData = [
+  { id:'standard', name:'Standard Twin Room', type:'Standard', price:149, guests:2, sqm:28, emoji:'🏨', gradient:'linear-gradient(135deg,#2c3e50,#1a252f)', badge:'available', badgeText:'Available', amenities:['WiFi','TV','AC','Safe'], desc:'Comfortable and well-appointed with twin beds, city views, and all essential amenities for a pleasant stay.', rating:4.5, reviews:312 },
+  { id:'deluxe', name:'Deluxe King Room', type:'Deluxe', price:280, guests:2, sqm:45, emoji:'🛏️', gradient:'linear-gradient(135deg,#1a3a55,#0B1C2C)', badge:'available', badgeText:'Available', amenities:['WiFi','Breakfast','TV','AC','Minibar'], desc:'Luxurious king bed with panoramic city views, marble bathroom, premium toiletries, and a dedicated workspace.', rating:4.8, reviews:187 },
+  { id:'twin-deluxe', name:'Deluxe Twin Room', type:'Deluxe', price:260, guests:3, sqm:45, emoji:'🌟', gradient:'linear-gradient(135deg,#1a4a3a,#0d2420)', badge:'limited', badgeText:'2 Left', amenities:['WiFi','Breakfast','TV','AC'], desc:'Two plush queen beds ideal for friends or families, with garden views and premium comfort throughout.', rating:4.7, reviews:94 },
+  { id:'suite', name:'Executive Suite', type:'Suite', price:520, guests:2, sqm:80, emoji:'🌙', gradient:'linear-gradient(135deg,#2d1a4a,#1a0d2e)', badge:'limited', badgeText:'2 Left', amenities:['WiFi','Breakfast','TV','AC','Jacuzzi','Minibar'], desc:'Separate living area, panoramic skyline views, walk-in closet, premium minibar, and access to executive lounge.', rating:4.9, reviews:56 },
+  { id:'family', name:'Family Suite', type:'Suite', price:480, guests:4, sqm:90, emoji:'👨‍👩‍👧‍👦', gradient:'linear-gradient(135deg,#2a3a1a,#141f0d)', badge:'available', badgeText:'Available', amenities:['WiFi','Breakfast','TV','AC','Bunk Beds'], desc:'Two bedrooms, a family living area, kid-friendly amenities, and all the space your family needs to unwind.', rating:4.8, reviews:143 },
+  { id:'presidential', name:'Presidential Suite', type:'Presidential', price:1200, guests:6, sqm:320, emoji:'👑', gradient:'linear-gradient(135deg,#3d2800,#1a1000)', badge:'available', badgeText:'Available', amenities:['WiFi','All Meals','Butler','Transfer','Jacuzzi','Piano'], desc:'Three-bedroom masterpiece with a private terrace, grand piano, butler service, and bespoke concierge. The pinnacle of luxury.', rating:5.0, reviews:28 },
+];
+
+let filteredRooms = [...roomsData];
+
+// ══ NAVIGATION ══
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  document.querySelectorAll('.nav-link-aurum[id^="nav-"]').forEach(n => n.classList.remove('active'));
+  const navEl = document.getElementById('nav-' + page);
+  if (navEl) navEl.classList.add('active');
+  // collapse mobile nav
+  const navMenu = document.getElementById('navMenu');
+  if (navMenu.classList.contains('show')) {
+    new bootstrap.Collapse(navMenu).hide();
+  }
+  if (page === 'rooms') renderRoomsGrid();
+  if (page === 'booking') resetBookingForm();
+}
+
+// ══ HERO SEARCH ══
+function heroSearch() {
+  showPage('rooms');
+  const type = document.getElementById('hero-roomtype').value;
+  if (type) document.getElementById('filter-type').value = type;
+  filterRooms();
+}
+
+// ══ ROOMS ══
+function renderRoomsGrid() {
+  const grid = document.getElementById('rooms-grid');
+  document.getElementById('room-count').textContent = filteredRooms.length;
+  grid.innerHTML = filteredRooms.map(r => `
+    <div class="col-12 col-md-6">
+      <div class="room-card" onclick="showRoomDetail('${r.id}')">
+        <div class="room-card-img-placeholder" style="background:${r.gradient}">${r.emoji}</div>
+        <div class="p-4">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <span class="room-badge badge-${r.badge}">${r.badgeText}</span>
+            <div class="room-price">$${r.price}<span>/night</span></div>
+          </div>
+          <h5 style="font-family:var(--font-display);font-weight:700;font-size:1.1rem;margin-bottom:0.4rem">${r.name}</h5>
+          <div style="font-size:0.8rem;color:var(--slate);margin-bottom:0.7rem">${r.sqm} sqm · Up to ${r.guests} guests · ★ ${r.rating} (${r.reviews} reviews)</div>
+          <p style="font-size:0.83rem;color:var(--slate);margin-bottom:1rem;line-height:1.5">${r.desc.slice(0,100)}...</p>
+          <div class="d-flex gap-2 flex-wrap mb-3" style="font-size:0.77rem;color:var(--slate)">
+            ${r.amenities.slice(0,4).map(a => `<span><i class="bi bi-check-circle-fill text-gold me-1"></i>${a}</span>`).join('')}
+          </div>
+          <div class="d-flex gap-2">
+            <button class="btn-gold flex-fill" onclick="event.stopPropagation();showPage('booking')">Book Now</button>
+            <button class="btn-outline-gold" onclick="event.stopPropagation();showRoomDetail('${r.id}')">Details</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterRooms() {
+  const type = document.getElementById('filter-type').value;
+  const maxPrice = parseInt(document.getElementById('filter-price').value);
+  const guests = document.getElementById('filter-guests').value;
+  const wantBreakfast = document.getElementById('f-breakfast').checked;
+  const wantJacuzzi = document.getElementById('f-jacuzzi').checked;
+  const wantButler = document.getElementById('f-butler').checked;
+
+  filteredRooms = roomsData.filter(r => {
+    if (type && r.type !== type) return false;
+    if (r.price > maxPrice) return false;
+    if (guests === '1' && r.guests < 1) return false;
+    if (guests === '2' && r.guests < 2) return false;
+    if (guests === '3' && r.guests < 3) return false;
+    if (wantBreakfast && !r.amenities.includes('Breakfast') && !r.amenities.includes('All Meals')) return false;
+    if (wantJacuzzi && !r.amenities.includes('Jacuzzi')) return false;
+    if (wantButler && !r.amenities.includes('Butler')) return false;
+    return true;
+  });
+  renderRoomsGrid();
+}
+
+function sortRooms(val) {
+  if (val === 'price-low') filteredRooms.sort((a,b) => a.price - b.price);
+  else if (val === 'price-high') filteredRooms.sort((a,b) => b.price - a.price);
+  else if (val === 'rating') filteredRooms.sort((a,b) => b.rating - a.rating);
+  else filteredRooms = [...roomsData].filter(r => filteredRooms.find(f => f.id === r.id));
+  renderRoomsGrid();
+}
+
+function resetFilters() {
+  document.getElementById('filter-type').value = '';
+  document.getElementById('filter-price').value = 1500;
+  document.getElementById('filter-guests').value = '';
+  document.getElementById('f-wifi').checked = false;
+  document.getElementById('f-breakfast').checked = false;
+  document.getElementById('f-jacuzzi').checked = false;
+  document.getElementById('f-butler').checked = false;
+  document.getElementById('price-label').textContent = '1500';
+  filteredRooms = [...roomsData];
+  renderRoomsGrid();
+}
+
+function updatePriceLabel() {
+  document.getElementById('price-label').textContent = document.getElementById('filter-price').value;
+}
+
+// ══ ROOM DETAIL ══
+function showRoomDetail(id) {
+  const r = roomsData.find(x => x.id === id);
+  if (!r) return;
+  document.getElementById('detail-content').innerHTML = `
+    <div class="page-header">
+      <div class="container">
+        <h1>${r.name}</h1>
+        <nav aria-label="breadcrumb" class="mt-2">
+          <ol class="breadcrumb justify-content-center mb-0">
+            <li class="breadcrumb-item"><a onclick="showPage('home')">Home</a></li>
+            <li class="breadcrumb-item"><a onclick="showPage('rooms')">Rooms</a></li>
+            <li class="breadcrumb-item active">${r.name}</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+
+    <section class="section-py bg-cream">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-12 col-lg-7">
+            <!-- Main Image -->
+            <div style="border-radius:4px;overflow:hidden;height:380px;background:${r.gradient};display:flex;align-items:center;justify-content:center;font-size:8rem;margin-bottom:1rem">${r.emoji}</div>
+            <div class="row g-2">
+              ${[...Array(3)].map((_,i)=>`<div class="col-4"><div style="border-radius:3px;height:90px;background:${r.gradient};opacity:${0.6+i*0.15};display:flex;align-items:center;justify-content:center;font-size:2rem;cursor:pointer">${r.emoji}</div></div>`).join('')}
+            </div>
+
+            <div class="mt-4">
+              <h4 style="font-family:var(--font-display);color:var(--navy);font-weight:700;margin-bottom:1rem">About This Room</h4>
+              <p style="color:var(--slate);line-height:1.8;font-size:0.95rem">${r.desc}</p>
+              <p style="color:var(--slate);line-height:1.8;font-size:0.95rem;margin-top:0.8rem">The room is meticulously designed with the finest materials — from the hand-stitched linens to the locally sourced artwork adorning each wall. Thoughtful in every detail, the space balances intimacy with grandeur.</p>
+            </div>
+
+            <div class="mt-4">
+              <h5 style="font-family:var(--font-display);color:var(--navy);font-weight:700;margin-bottom:1rem">Included Amenities</h5>
+              <div class="d-flex flex-wrap gap-2">
+                ${r.amenities.map(a => `<span class="amenity-chip"><i class="bi bi-check-circle-fill"></i>${a}</span>`).join('')}
+                <span class="amenity-chip"><i class="bi bi-check-circle-fill"></i>24h Room Service</span>
+                <span class="amenity-chip"><i class="bi bi-check-circle-fill"></i>Daily Housekeeping</span>
+                <span class="amenity-chip"><i class="bi bi-check-circle-fill"></i>Turndown Service</span>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <h5 style="font-family:var(--font-display);color:var(--navy);font-weight:700;margin-bottom:1rem">Room Details</h5>
+              <div class="row g-2">
+                ${[['Size',r.sqm+' sqm'],['Bed Type',r.type==='Presidential'?'Multiple Kings':'King/Queen'],['Max Guests',r.guests+' persons'],['Floor','Upper floors'],['View',r.type==='Presidential'?'Panoramic 360°':'City skyline'],['Smoking','Non-smoking']].map(([k,v])=>`
+                <div class="col-6 col-md-4">
+                  <div style="background:var(--white);padding:0.8rem;border-radius:3px;border-left:2px solid var(--gold)">
+                    <div style="font-size:0.72rem;color:var(--slate);text-transform:uppercase;letter-spacing:0.08em">${k}</div>
+                    <div style="font-weight:600;font-size:0.9rem;color:var(--navy);margin-top:0.2rem">${v}</div>
+                  </div>
+                </div>`).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-5">
+            <!-- Booking Widget -->
+            <div style="background:var(--white);border-radius:4px;padding:2rem;box-shadow:0 8px 32px rgba(0,0,0,0.1);position:sticky;top:90px">
+              <div class="d-flex justify-content-between align-items-start mb-1">
+                <div style="font-family:var(--font-display);font-size:2rem;font-weight:700;color:var(--navy)">$${r.price}<span style="font-size:0.9rem;color:var(--slate);font-family:var(--font-body);font-weight:400">/night</span></div>
+                <span class="room-badge badge-${r.badge}">${r.badgeText}</span>
+              </div>
+              <div style="font-size:0.82rem;color:var(--gold);margin-bottom:1.5rem">★ ${r.rating} · ${r.reviews} verified reviews</div>
+              <div class="mb-3">
+                <label class="form-label fw-semibold" style="font-size:0.82rem">Check-In</label>
+                <input type="date" class="form-control" style="font-size:0.88rem" />
+              </div>
+              <div class="mb-3">
+                <label class="form-label fw-semibold" style="font-size:0.82rem">Check-Out</label>
+                <input type="date" class="form-control" style="font-size:0.88rem" />
+              </div>
+              <div class="mb-4">
+                <label class="form-label fw-semibold" style="font-size:0.82rem">Guests</label>
+                <select class="form-select" style="font-size:0.88rem">
+                  ${[...Array(r.guests)].map((_,i)=>`<option>${i+1} Guest${i>0?'s':''}</option>`).join('')}
+                </select>
+              </div>
+              <button class="btn-gold w-100 mb-2" style="padding:0.85rem;font-size:0.95rem" onclick="showPage('booking')">
+                <i class="bi bi-calendar-check me-1"></i> Reserve This Room
+              </button>
+              <button class="btn-outline-gold w-100" style="padding:0.65rem" onclick="showPage('contact')">
+                <i class="bi bi-chat me-1"></i> Ask a Question
+              </button>
+              <div style="font-size:0.78rem;color:var(--slate);text-align:center;margin-top:1rem">
+                <i class="bi bi-shield-check text-gold me-1"></i> Free cancellation up to 48 hours before check-in
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  `;
+  showPage('detail');
+}
+
+// ══ BOOKING ══
+let currentStep = 1;
+
+function resetBookingForm() {
+  goStep(1);
+  const today = new Date();
+  const tomorrow = new Date(today); tomorrow.setDate(tomorrow.getDate() + 1);
+  const dayAfter = new Date(today); dayAfter.setDate(dayAfter.getDate() + 2);
+  const fmt = d => d.toISOString().split('T')[0];
+  const ci = document.getElementById('b-checkin');
+  const co = document.getElementById('b-checkout');
+  if (ci) ci.value = fmt(tomorrow);
+  if (co) co.value = fmt(dayAfter);
+  updatePricePreview();
+}
+
+function goStep(n) {
+  document.getElementById('step' + currentStep).classList.remove('active');
+  if (n === 2 && !validateStep1()) return;
+  if (n === 3 && !validateStep2()) return;
+  currentStep = n;
+  document.getElementById('step' + n).classList.add('active');
+  [1,2,3].forEach(i => {
+    const sd = document.getElementById('sd' + i);
+    const sl = document.getElementById('sl' + i);
+    sd.className = 'step-dot ' + (i < n ? 'done' : i === n ? 'active' : 'pending');
+    if (sl) sl.className = 'step-line ' + (i < n ? 'done' : '');
+  });
+  if (n === 3) fillBookingSummary();
+}
+
+function validateStep1() {
+  let valid = true;
+
+  // Helper: mark field error
+  function fieldErr(inputId, errId, condition) {
+    const el = document.getElementById(inputId);
+    const err = document.getElementById(errId);
+    if (!el || !err) return;
+    if (condition) {
+      el.classList.add('is-invalid'); el.classList.remove('is-valid');
+      err.classList.add('show');
+      if (valid) { el.focus(); valid = false; }
+    } else {
+      el.classList.remove('is-invalid'); el.classList.add('is-valid');
+      err.classList.remove('show');
+    }
+  }
+
+  const room = document.getElementById('b-room').value;
+  const ci   = document.getElementById('b-checkin').value;
+  const co   = document.getElementById('b-checkout').value;
+
+  fieldErr('b-room',     'err-room',     !room);
+  fieldErr('b-checkin',  'err-checkin',  !ci);
+
+  if (!co) {
+    document.getElementById('b-checkout').classList.add('is-invalid');
+    document.getElementById('err-checkout').textContent = 'Please select a check-out date.';
+    document.getElementById('err-checkout').classList.add('show');
+    if (valid) { document.getElementById('b-checkout').focus(); valid = false; }
+  } else if (ci && new Date(co) <= new Date(ci)) {
+    document.getElementById('b-checkout').classList.add('is-invalid');
+    document.getElementById('err-checkout').textContent = 'Check-out must be after check-in date.';
+    document.getElementById('err-checkout').classList.add('show');
+    if (valid) { document.getElementById('b-checkout').focus(); valid = false; }
+  } else {
+    document.getElementById('b-checkout').classList.remove('is-invalid');
+    document.getElementById('b-checkout').classList.add('is-valid');
+    document.getElementById('err-checkout').classList.remove('show');
+  }
+
+  return valid;
+}
+
+function validateStep2() {
+  let valid = true;
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  function fieldErr(inputId, errId, condition) {
+    const el = document.getElementById(inputId);
+    const err = document.getElementById(errId);
+    if (!el || !err) return;
+    if (condition) {
+      el.classList.add('is-invalid'); el.classList.remove('is-valid');
+      err.classList.add('show');
+      if (valid) { el.focus(); valid = false; }
+    } else {
+      el.classList.remove('is-invalid'); el.classList.add('is-valid');
+      err.classList.remove('show');
+    }
+  }
+
+  const fname = document.getElementById('b-fname').value.trim();
+  const lname = document.getElementById('b-lname').value.trim();
+  const email = document.getElementById('b-email').value.trim();
+  const phone = document.getElementById('b-phone').value.trim();
+  const terms = document.getElementById('b-terms').checked;
+
+  fieldErr('b-fname', 'err-fname', !fname);
+  fieldErr('b-lname', 'err-lname', !lname);
+  fieldErr('b-email', 'err-email', !email || !emailRegex.test(email));
+  fieldErr('b-phone', 'err-phone', !phone);
+
+  const termsEl = document.getElementById('b-terms');
+  const termsErr = document.getElementById('err-terms');
+  if (!terms) {
+    termsErr.classList.add('show');
+    if (valid) valid = false;
+  } else {
+    termsErr.classList.remove('show');
+  }
+
+  return valid;
+}
+
+function fillBookingSummary() {
+  const roomVal = document.getElementById('b-room').value;
+  const ci = document.getElementById('b-checkin').value;
+  const co = document.getElementById('b-checkout').value;
+  const fname = document.getElementById('b-fname').value;
+  const lname = document.getElementById('b-lname').value;
+  const guests = document.getElementById('b-guests').value;
+  const [roomName, priceStr] = roomVal.split('|');
+  const nights = Math.max(1, Math.round((new Date(co)-new Date(ci))/(1000*60*60*24)));
+  const total = parseInt(priceStr) * nights;
+  const tax = Math.round(total * 0.13);
+
+  document.getElementById('booking-summary').innerHTML = `
+    <h6 style="font-weight:700;color:var(--navy);margin-bottom:1rem">Booking Summary</h6>
+    <div class="booking-detail-row"><span class="label">Room</span><span class="value">${roomName}</span></div>
+    <div class="booking-detail-row"><span class="label">Guest</span><span class="value">${fname} ${lname}</span></div>
+    <div class="booking-detail-row"><span class="label">Guests</span><span class="value">${guests}</span></div>
+    <div class="booking-detail-row"><span class="label">Check-In</span><span class="value">${formatDate(ci)}</span></div>
+    <div class="booking-detail-row"><span class="label">Check-Out</span><span class="value">${formatDate(co)}</span></div>
+    <div class="booking-detail-row"><span class="label">Nights</span><span class="value">${nights}</span></div>
+    <div class="booking-detail-row"><span class="label">Room Rate</span><span class="value">$${priceStr} × ${nights} nights = $${total}</span></div>
+    <div class="booking-detail-row"><span class="label">Taxes & Fees (13%)</span><span class="value">$${tax}</span></div>
+    <div class="booking-detail-row" style="border-top:2px solid var(--gold);padding-top:0.6rem;margin-top:0.4rem">
+      <span style="font-weight:700;font-size:1rem">Total</span>
+      <span style="font-weight:700;font-size:1.1rem;color:var(--gold)">$${total + tax}</span>
+    </div>
+  `;
+  // Store for confirmation
+  window._bookingData = { roomName, ci, co, nights, fname, lname, guests, total, tax };
+}
+
+function updatePricePreview() {
+  const roomSel = document.getElementById('b-room');
+  const ci = document.getElementById('b-checkin');
+  const co = document.getElementById('b-checkout');
+  const preview = document.getElementById('price-preview');
+  if (!roomSel || !ci || !co || !preview) return;
+  if (roomSel.value && ci.value && co.value && new Date(co.value) > new Date(ci.value)) {
+    const [,priceStr] = roomSel.value.split('|');
+    const nights = Math.round((new Date(co.value)-new Date(ci.value))/(1000*60*60*24));
+    const total = parseInt(priceStr) * nights;
+    document.getElementById('pp-rate').textContent = '$' + priceStr + '/night';
+    document.getElementById('pp-nights').textContent = nights;
+    document.getElementById('pp-total').textContent = '$' + total;
+    preview.style.display = 'block';
+  } else preview.style.display = 'none';
+}
+
+document.addEventListener('change', e => {
+  if (['b-room','b-checkin','b-checkout'].includes(e.target.id)) updatePricePreview();
+});
+
+function confirmBooking() {
+  if (!window._bookingData) return;
+  const { roomName, ci, co, nights, fname, lname, guests, total, tax } = window._bookingData;
+  const ref = 'AUR-' + Math.random().toString(36).substring(2,8).toUpperCase();
+  document.getElementById('conf-ref').textContent = ref;
+  document.getElementById('conf-details').innerHTML = `
+    <div class="booking-detail-row"><span class="label">Room</span><span class="value">${roomName}</span></div>
+    <div class="booking-detail-row"><span class="label">Guest Name</span><span class="value">${fname} ${lname}</span></div>
+    <div class="booking-detail-row"><span class="label">Check-In</span><span class="value">${formatDate(ci)}</span></div>
+    <div class="booking-detail-row"><span class="label">Check-Out</span><span class="value">${formatDate(co)}</span></div>
+    <div class="booking-detail-row"><span class="label">Nights</span><span class="value">${nights}</span></div>
+    <div class="booking-detail-row"><span class="label">Guests</span><span class="value">${guests}</span></div>
+    <div class="booking-detail-row" style="border-top:2px solid var(--gold);padding-top:0.6rem;margin-top:0.4rem">
+      <span style="font-weight:700">Total Charged</span>
+      <span style="font-weight:700;color:var(--gold)">$${total+tax}</span>
+    </div>
+  `;
+  showPage('confirm');
+}
+
+// ══ CONTACT FORM ══
+function submitContactForm() {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  let valid = true;
+
+  function fieldErr(inputId, errId, condition) {
+    const el = document.getElementById(inputId);
+    const err = document.getElementById(errId);
+    if (!el || !err) return;
+    if (condition) {
+      el.classList.add('is-invalid'); el.classList.remove('is-valid');
+      err.classList.add('show');
+      if (valid) { el.focus(); valid = false; }
+    } else {
+      el.classList.remove('is-invalid'); el.classList.add('is-valid');
+      err.classList.remove('show');
+    }
+  }
+
+  const name    = document.getElementById('c-name').value.trim();
+  const email   = document.getElementById('c-email').value.trim();
+  const message = document.getElementById('c-message').value.trim();
+
+  fieldErr('c-name',    'err-c-name',    !name);
+  fieldErr('c-email',   'err-c-email',   !email || !emailRegex.test(email));
+  fieldErr('c-message', 'err-c-message', message.length < 10);
+
+  if (!valid) return;
+
+  // Simulate sending — show success state
+  document.getElementById('contact-form-body').style.display = 'none';
+  document.getElementById('contact-success').classList.add('show');
+}
+
+function resetContactForm() {
+  ['c-name','c-email','c-phone','c-message'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.value = ''; el.classList.remove('is-valid','is-invalid'); }
+  });
+  ['err-c-name','err-c-email','err-c-message'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove('show');
+  });
+  document.getElementById('contact-form-body').style.display = '';
+  document.getElementById('contact-success').classList.remove('show');
+}
+
+// ══ AUTH VALIDATION ══
+function handleLogin() {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  let valid = true;
+  const errBox = document.getElementById('login-error');
+  errBox.classList.remove('show');
+
+  function fieldErr(inputId, errId, condition) {
+    const el = document.getElementById(inputId);
+    const err = document.getElementById(errId);
+    if (!el || !err) return;
+    if (condition) {
+      el.classList.add('is-invalid'); el.classList.remove('is-valid');
+      err.classList.add('show');
+      if (valid) { el.focus(); valid = false; }
+    } else {
+      el.classList.remove('is-invalid'); el.classList.add('is-valid');
+      err.classList.remove('show');
+    }
+  }
+
+  const email    = document.getElementById('login-email').value.trim();
+  const password = document.getElementById('login-password').value;
+
+  fieldErr('login-email',    'err-login-email',    !email || !emailRegex.test(email));
+  fieldErr('login-password', 'err-login-password', !password);
+
+  if (!valid) return;
+
+  // Frontend demo — simulate wrong credentials check
+  if (password.length < 6) {
+    errBox.textContent = 'Invalid email or password. Please try again.';
+    errBox.classList.add('show');
+    document.getElementById('login-password').classList.add('is-invalid');
+    return;
+  }
+
+  showToast('Signed in successfully! Welcome back.');
+  // Clear fields
+  document.getElementById('login-email').value = '';
+  document.getElementById('login-password').value = '';
+  ['login-email','login-password'].forEach(id => {
+    document.getElementById(id).classList.remove('is-valid','is-invalid');
+  });
+}
+
+function handleRegister() {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  let valid = true;
+  const errBox = document.getElementById('register-error');
+  errBox.classList.remove('show');
+
+  function fieldErr(inputId, errId, condition) {
+    const el = document.getElementById(inputId);
+    const err = document.getElementById(errId);
+    if (!el || !err) return;
+    if (condition) {
+      el.classList.add('is-invalid'); el.classList.remove('is-valid');
+      err.classList.add('show');
+      if (valid) { el.focus(); valid = false; }
+    } else {
+      el.classList.remove('is-invalid'); el.classList.add('is-valid');
+      err.classList.remove('show');
+    }
+  }
+
+  const fname    = document.getElementById('reg-fname').value.trim();
+  const lname    = document.getElementById('reg-lname').value.trim();
+  const email    = document.getElementById('reg-email').value.trim();
+  const password = document.getElementById('reg-password').value;
+  const confirm  = document.getElementById('reg-confirm').value;
+  const terms    = document.getElementById('reg-terms').checked;
+
+  fieldErr('reg-fname',    'err-reg-fname',    !fname);
+  fieldErr('reg-lname',    'err-reg-lname',    !lname);
+  fieldErr('reg-email',    'err-reg-email',    !email || !emailRegex.test(email));
+  fieldErr('reg-password', 'err-reg-password', password.length < 8);
+  fieldErr('reg-confirm',  'err-reg-confirm',  !confirm || confirm !== password);
+
+  const termsErr = document.getElementById('err-reg-terms');
+  if (!terms) {
+    termsErr.classList.add('show');
+    if (valid) valid = false;
+  } else {
+    termsErr.classList.remove('show');
+  }
+
+  if (!valid) return;
+
+  showToast('Account created! Welcome to Aurum Grand.');
+  // Reset form fields
+  ['reg-fname','reg-lname','reg-email','reg-password','reg-confirm'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.value = ''; el.classList.remove('is-valid','is-invalid'); }
+  });
+  document.getElementById('reg-terms').checked = false;
+  switchAuth('login');
+}
+
+// ══ AUTH ══
+function switchAuth(tab) {
+  document.getElementById('auth-login').style.display = tab === 'login' ? 'block' : 'none';
+  document.getElementById('auth-register').style.display = tab === 'register' ? 'block' : 'none';
+  document.getElementById('tab-login').className = 'auth-tab' + (tab === 'login' ? ' active' : '');
+  document.getElementById('tab-register').className = 'auth-tab' + (tab === 'register' ? ' active' : '');
+}
+
+// ══ UTILS ══
+function formatDate(d) {
+  return new Date(d + 'T12:00').toLocaleDateString('en-US', { weekday:'short', year:'numeric', month:'long', day:'numeric' });
+}
+
+function formatCard(el) {
+  el.value = el.value.replace(/\D/g,'').replace(/(.{4})/g,'$1 ').trim();
+}
+
+function formatExpiry(el) {
+  el.value = el.value.replace(/\D/g,'').replace(/(\d{2})(\d)/,'$1 / $2');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  t.style.display = 'flex';
+  t.style.alignItems = 'center';
+  setTimeout(() => { t.style.display = 'none'; }, 3500);
+}
+
+// ══ INIT ══
+window.onload = () => {
+  showPage('home');
+  const today = new Date();
+  const fmt = d => d.toISOString().split('T')[0];
+  const ci = document.getElementById('hero-checkin');
+  const co = document.getElementById('hero-checkout');
+  if (ci) { const t = new Date(today); t.setDate(t.getDate()+1); ci.value = fmt(t); }
+  if (co) { const t = new Date(today); t.setDate(t.getDate()+2); co.value = fmt(t); }
+};
+</script>
+</body>
+</html>
